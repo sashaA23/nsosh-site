@@ -1,0 +1,202 @@
+<section class="page-hero">
+  <div class="container">
+    <!--BREADCRUMBS-->
+    <div class="page-hero__grid">
+      <div>
+        <h1>Заключения</h1>
+        <p class="lead">Каталог экспертных заключений с датой, типом проверки и текущим статусом. У каждого документа есть версия и приложения; исправления не удаляют предыдущий текст.</p>
+        <div class="page-actions">
+          <a class="btn btn--primary" href="appeals.html#expertise-form">Запросить экспертизу</a>
+          <a class="btn btn--outline" href="methods.html">Методика</a>
+        </div>
+      </div>
+      <aside class="page-meta" aria-label="Сведения о каталоге">
+        <div class="page-meta__row"><span>Опубликовано</span><strong>96</strong></div>
+        <div class="page-meta__row"><span>Олимпиад в реестре</span><strong>38</strong></div>
+        <div class="page-meta__row"><span>Исправлений</span><strong>7</strong></div>
+        <div class="page-meta__row"><span>Статусов</span><strong>3 + архив</strong></div>
+        <div class="page-meta__row"><span>Обновлено</span><strong>24.11.2026</strong></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="notice">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Заключения носят рекомендательный характер.</strong> Они не отменяют результаты и не устанавливают виновность. Организатор принимает решение самостоятельно и публикует его; Ассоциация отражает ответ в карточке заключения.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container" data-filter data-limit="6">
+    <div class="filter-bar">
+      <div class="chips" role="group" aria-label="Фильтр по статусу заключения">
+        <button type="button" class="chip is-active" data-filter-value="all" aria-pressed="true">Все</button>
+        <button type="button" class="chip" data-filter-value="published" aria-pressed="false">Опубликовано</button>
+        <button type="button" class="chip" data-filter-value="corrected" aria-pressed="false">Исправлено</button>
+        <button type="button" class="chip" data-filter-value="objections" aria-pressed="false">Возражения</button>
+        <button type="button" class="chip" data-filter-value="archive" aria-pressed="false">Архив</button>
+      </div>
+      <label class="search-field">
+        <span class="visually-hidden">Поиск по заключениям</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" placeholder="Олимпиада или предмет" data-filter-search>
+      </label>
+    </div>
+    <p class="filter-count" data-filter-count aria-live="polite"></p>
+
+    <div class="report-list">
+      <a class="report-row" href="report.html" data-item data-cat="published">
+        <div>
+          <p class="report-row__title">Северная олимпиада</p>
+          <p class="report-row__org">Математика, информатика · 18.11.2026</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Экспертиза олимпиады</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Опубликовано</span></div>
+        <div class="report-row__cell report-row__cell--size">640 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-037" data-item data-cat="corrected">
+        <div>
+          <p class="report-row__title">Кубок столицы</p>
+          <p class="report-row__org">Физика · 14.11.2026 · версия 2</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Независимый анализ</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge badge--edit"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Исправлено</span></div>
+        <div class="report-row__cell report-row__cell--size">512 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-033" data-item data-cat="objections">
+        <div>
+          <p class="report-row__title">Вектор знаний</p>
+          <p class="report-row__org">История, обществознание · 05.11.2026</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Экспертиза олимпиады</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge badge--wait"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Возражения</span></div>
+        <div class="report-row__cell report-row__cell--size">480 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-029" data-item data-cat="published">
+        <div>
+          <p class="report-row__title">Олимпиада «Ломоносов»</p>
+          <p class="report-row__org">Химия, биология · 28.10.2026</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Экспертиза олимпиады</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Опубликовано</span></div>
+        <div class="report-row__cell report-row__cell--size">610 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-026" data-item data-cat="published">
+        <div>
+          <p class="report-row__title">Турнир юных физиков</p>
+          <p class="report-row__org">Физика · 21.10.2026</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Инициативная экспертиза</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Опубликовано</span></div>
+        <div class="report-row__cell report-row__cell--size">430 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-022" data-item data-cat="corrected">
+        <div>
+          <p class="report-row__title">Открытая олимпиада по информатике</p>
+          <p class="report-row__org">Информатика · 14.10.2026 · версия 2</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Экспертиза олимпиады</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge badge--edit"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Исправлено</span></div>
+        <div class="report-row__cell report-row__cell--size">520 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-018" data-item data-cat="published">
+        <div>
+          <p class="report-row__title">Гуманитарная олимпиада «Слово»</p>
+          <p class="report-row__org">Литература, русский язык · 07.10.2026</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Независимый анализ</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Опубликовано</span></div>
+        <div class="report-row__cell report-row__cell--size">390 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-011" data-item data-cat="archive">
+        <div>
+          <p class="report-row__title">Математическая регата</p>
+          <p class="report-row__org">Математика · 30.09.2026</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Экспертиза олимпиады</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge">Архив</span></div>
+        <div class="report-row__cell report-row__cell--size">360 КБ</div>
+      </a>
+
+      <a class="report-row" href="#" data-demo-file="Заключение № Э-2026-008" data-item data-cat="archive">
+        <div>
+          <p class="report-row__title">Экологическая олимпиада</p>
+          <p class="report-row__org">Экология, география · 23.09.2026</p>
+        </div>
+        <div class="report-row__cell report-row__cell--type">Инициативная экспертиза</div>
+        <div class="report-row__cell report-row__cell--status"><span class="badge">Архив</span></div>
+        <div class="report-row__cell report-row__cell--size">340 КБ</div>
+      </a>
+    </div>
+
+    <div class="empty-state" data-filter-empty hidden>По этому запросу заключений нет. Попробуйте изменить статус или название.</div>
+    <div class="show-more"><button type="button" class="btn btn--outline" data-show-more hidden>Показать ещё</button></div>
+  </div>
+</section>
+
+<section class="section section--paper section--tight">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Что означает каждый статус</h2>
+      </div>
+      <div class="section-head__aside">
+        <p>Статус виден до открытия карточки. Он не заменяет чтение заключения, но показывает, на каком этапе документ.</p>
+      </div>
+    </div>
+    <div class="grid grid--4">
+      <div class="card card--flat">
+        <span class="badge badge--ok" style="align-self:flex-start"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Опубликовано</span>
+        <p class="card__text">Заключение утверждено, версия актуальна, возражений в работе нет.</p>
+      </div>
+      <div class="card card--flat">
+        <span class="badge badge--edit" style="align-self:flex-start"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Исправлено</span>
+        <p class="card__text">В текст внесено изменение. Прежняя версия сохранена, причина указана в истории.</p>
+      </div>
+      <div class="card card--flat">
+        <span class="badge badge--wait" style="align-self:flex-start"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Возражения</span>
+        <p class="card__text">Поступило возражение; идёт рассмотрение. Итоговая версия может измениться.</p>
+      </div>
+      <div class="card card--flat">
+        <span class="badge" style="align-self:flex-start">Архив</span>
+        <p class="card__text">Заключение относится к прошлому циклу или заменено новой редакцией.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container split">
+    <div>
+      <h2 style="margin-bottom:14px">Что менялось в заключениях</h2>
+      <p class="text-muted" style="margin-bottom:18px">Исправления публикуются отдельной рубрикой и в карточке заключения. Мы не правим документы «тихо».</p>
+      <div class="corrections">
+        <h3>Последние исправления</h3>
+        <ul>
+          <li><a href="#" data-demo-file="Исправление № Э-2026-037">№ Э-2026-037</a> — уточнена ссылка на критерий 4.2 и переформулирован вывод по заданию 5. <span class="text-muted">14.11.2026</span></li>
+          <li><a href="#" data-demo-file="Исправление № Э-2026-022">№ Э-2026-022</a> — исправлена опечатка в названии организатора, содержание выводов не изменилось. <span class="text-muted">12.10.2026</span></li>
+          <li><a href="#" data-demo-file="Исправление № Э-2026-005">№ Э-2026-005</a> — добавлено особое мнение эксперта, пропущенное при вёрстке. <span class="text-muted">03.09.2026</span></li>
+        </ul>
+      </div>
+    </div>
+    <aside class="aside-box">
+      <p class="aside-title">Не нашли олимпиаду</p>
+      <p>Каталог содержит только опубликованные заключения. Если олимпиады нет в реестре, можно подать заявку на экспертизу или предложить тему для инициативной проверки.</p>
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn btn--primary btn--sm" href="appeals.html#expertise-form">Подать заявку</a>
+        <a class="btn btn--outline btn--sm" href="initiative.html">Инициативная проверка</a>
+      </div>
+    </aside>
+  </div>
+</section>

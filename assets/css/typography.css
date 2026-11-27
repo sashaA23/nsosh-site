@@ -1,0 +1,384 @@
+/* ============================================================
+   Крупнее основной и вторичный текст.
+   Заголовки не меняются — увеличены абзацы, карточки, таблицы,
+   формы, подписи и блок «Как проходит обращение».
+   ============================================================ */
+
+body {
+  font-size: 1.125rem;
+  line-height: 1.68;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.hero__mission {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.section-head__aside {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.trust-item {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.scenario__desc {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.scenario__title {
+  font-size: 1.125rem;
+}
+
+.scenario__num {
+  font-size: 0.6875rem;
+}
+
+.plate__sub,
+.plate__label {
+  font-size: 0.8125rem;
+}
+
+.plate__note {
+  font-size: 0.75rem;
+}
+
+.dir-row__title {
+  font-size: 1.25rem;
+}
+
+.dir-row__text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.doc-row__title {
+  font-size: 1.125rem;
+}
+
+.doc-row__meta {
+  font-size: 0.8125rem;
+}
+
+.doc-row__dl {
+  font-size: 0.75rem;
+}
+
+.report-card__title {
+  font-size: 1.25rem;
+}
+
+.report-card__org {
+  font-size: 0.875rem;
+}
+
+.report-card__date,
+.report-card__foot {
+  font-size: 0.75rem;
+}
+
+.news-text {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.news-meta,
+.news-item__date {
+  font-size: 0.75rem;
+}
+
+.news-item .news-title {
+  font-size: 1.125rem;
+}
+
+.figure__label {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.figure__delta {
+  font-size: 0.75rem;
+}
+
+.step__title {
+  font-size: 1.0625rem;
+}
+
+.step__text {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.card__text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.card__foot {
+  font-size: 0.8125rem;
+}
+
+.card__kicker {
+  font-size: 0.6875rem;
+}
+
+.notice {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.notice__title {
+  font-size: 0.9375rem;
+}
+
+.method-row__text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.method-row__meta {
+  font-size: 0.75rem;
+}
+
+.method-row__side {
+  font-size: 0.8125rem;
+}
+
+.org-table {
+  font-size: 0.9375rem;
+}
+
+.org-table th,
+.data-table th {
+  font-size: 0.6875rem;
+}
+
+.org-note,
+.table-note {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.data-table {
+  font-size: 0.9375rem;
+}
+
+.event-card__title {
+  font-size: 1.125rem;
+}
+
+.event-card__text {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.aside-box p,
+.aside-list {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.aside-row {
+  font-size: 0.8125rem;
+}
+
+.aside-row strong {
+  font-size: 0.875rem;
+}
+
+.aside-title {
+  font-size: 0.6875rem;
+}
+
+.footer__desc,
+.footer__links a,
+.footer__contact {
+  font-size: 0.875rem;
+}
+
+.footer__bottom {
+  font-size: 0.75rem;
+}
+
+.article-body {
+  font-size: 1.125rem;
+  line-height: 1.72;
+}
+
+.article-lead {
+  font-size: 1.25rem;
+}
+
+.article-byline {
+  font-size: 0.8125rem;
+}
+
+.article-body blockquote {
+  font-size: 1.375rem;
+}
+
+.article-body figcaption {
+  font-size: 0.8125rem;
+}
+
+.legal-body p,
+.legal-body li {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.legal-body h3 {
+  font-size: 1rem;
+}
+
+.prose {
+  font-size: 1.0625rem;
+}
+
+.breadcrumbs {
+  font-size: 0.75rem;
+}
+
+.page-meta__row {
+  font-size: 0.8125rem;
+}
+
+.page-meta__row strong {
+  font-size: 0.875rem;
+}
+
+.contact-block__value {
+  font-size: 1.25rem;
+}
+
+.contact-block__note {
+  font-size: 0.8125rem;
+}
+
+.press-item__title {
+  font-size: 1.125rem;
+}
+
+.press-item__text {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.call-card__text {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.call-fact span {
+  font-size: 0.6875rem;
+}
+
+.call-fact strong {
+  font-size: 0.9375rem;
+}
+
+.press-kit__item p {
+  font-size: 0.75rem;
+}
+
+.swatch__meta {
+  font-size: 0.6875rem;
+}
+
+.sitemap-col li {
+  font-size: 0.875rem;
+}
+
+/* Формы */
+
+.field > label:not(.check):not(.upload):not(.radio-card),
+.field__label {
+  font-size: 0.875rem;
+}
+
+.input,
+.select,
+.textarea {
+  font-size: 1rem;
+}
+
+.field__hint,
+.field__error,
+.form-note {
+  font-size: 0.75rem;
+}
+
+.check {
+  font-size: 0.875rem;
+}
+
+.radio-card {
+  font-size: 0.875rem;
+}
+
+.radio-card__text {
+  font-size: 0.75rem;
+}
+
+.stepper li {
+  font-size: 0.8125rem;
+}
+
+.form-tab {
+  font-size: 0.8125rem;
+}
+
+.form-tab strong {
+  font-size: 0.875rem;
+}
+
+.status-box > p {
+  font-size: 0.875rem;
+}
+
+.status-meta {
+  font-size: 0.75rem;
+}
+
+.status-meta strong {
+  font-size: 0.875rem;
+}
+
+.term-table {
+  font-size: 0.8125rem;
+}
+
+/* Мобильная версия: не мельчить обратно */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  .lead,
+  .hero__mission {
+    font-size: 1.125rem;
+  }
+
+  .step__text {
+    font-size: 0.9375rem;
+  }
+
+  .card__text,
+  .method-row__text {
+    font-size: 0.9375rem;
+  }
+
+  .legal-body p,
+  .legal-body li {
+    font-size: 1rem;
+  }
+}

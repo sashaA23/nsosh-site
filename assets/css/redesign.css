@@ -1,0 +1,846 @@
+/* ============================================================
+   Редизайн: «институциональный документ», а не SaaS-лендинг.
+   Плоские поверхности, линейки, реестры, метаданные, тёмная
+   обложка сводки, типографские обложки публикаций.
+   ============================================================ */
+
+/* ---------- Шапка и общий каркас ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.brand__name {
+  font-size: 1.0625rem;
+}
+
+.nav-link {
+  font-size: 0.875rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--accent);
+}
+
+/* ---------- Hero: титульный лист ---------- */
+
+.hero {
+  background: var(--bg);
+}
+
+.hero__lines {
+  opacity: 0.34;
+}
+
+.hero__grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 0.72fr);
+  gap: clamp(36px, 5vw, 68px);
+  padding-block: clamp(48px, 6vw, 76px) clamp(40px, 5vw, 60px);
+}
+
+.hero__title {
+  max-width: 16ch;
+}
+
+.hero__mission {
+  max-width: 52ch;
+}
+
+.scenario {
+  padding: 18px 18px 20px 0;
+}
+
+.scenario__title {
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+
+.scenario:hover .scenario__title {
+  border-bottom-color: var(--accent);
+}
+
+.scenario:hover {
+  background: transparent;
+}
+
+.scenario::before {
+  display: none;
+}
+
+/* Тёмная «обложка сводки» вместо плавающей stat-карточки */
+
+.plate {
+  background: var(--ink-deep);
+  border: 0;
+  border-top: 3px solid var(--accent);
+  box-shadow: none;
+  color: #E7EDF4;
+}
+
+.plate::before {
+  inset: 10px;
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.plate__top {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+.plate__top img {
+  display: none;
+}
+
+.plate__kicker {
+  color: #D9B26A;
+}
+
+.plate__status {
+  color: #A8D5BF;
+}
+
+.plate__title {
+  color: #FFFFFF;
+}
+
+.plate__sub {
+  color: #AEBECD;
+}
+
+.plate__row {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.plate__value {
+  color: #FFFFFF;
+  font-size: 2rem;
+}
+
+.plate__label {
+  color: #C6D2DF;
+}
+
+.plate__chart {
+  display: none;
+}
+
+.plate__note {
+  border-top-color: rgba(255, 255, 255, 0.15);
+  color: #C6D2DF;
+}
+
+.plate__note .icon {
+  color: #D9B26A;
+}
+
+/* ---------- Полоса принципов без иконок ---------- */
+
+.trust-strip {
+  background: transparent;
+  border-bottom: 0;
+}
+
+.trust-strip__grid {
+  border-bottom: 1px solid var(--line);
+}
+
+.trust-item {
+  align-items: flex-start;
+  padding: 14px 22px;
+  color: var(--ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.015em;
+  line-height: 1.5;
+}
+
+.trust-item .icon {
+  display: none;
+}
+
+.trust-item::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: none;
+  margin-top: 6px;
+  background: var(--accent);
+}
+
+/* ---------- Шапки секций ---------- */
+
+.section-head__aside {
+  border-top-color: var(--line-strong);
+}
+
+.section-head__aside .link-arrow {
+  font-size: 0.8125rem;
+}
+
+/* ---------- Направления ---------- */
+
+.directions__intro {
+  padding-right: 8px;
+}
+
+.dir-list {
+  border-top: 0;
+}
+
+.dir-row {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  padding: 22px 0 22px 20px;
+  transition: border-color 0.16s var(--ease), padding-left 0.16s var(--ease);
+}
+
+.dir-row:hover {
+  border-left-color: var(--accent);
+  padding-left: 24px;
+}
+
+.dir-row__action {
+  color: var(--accent-deep);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Документы: реестр, а не карточки ---------- */
+
+.doc-row {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+.doc-row__icon {
+  width: 40px;
+  height: auto;
+  padding: 0;
+  align-items: flex-start;
+  background: transparent;
+  border: 0;
+  color: var(--danger);
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+}
+
+.doc-row__icon .icon {
+  display: none;
+}
+
+.doc-row__dl {
+  align-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.6875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doc-row:hover .doc-row__dl {
+  border: 0;
+  background: transparent;
+  color: var(--accent-deep);
+}
+
+.doc-row__dl .icon {
+  display: none;
+}
+
+/* ---------- Заключения на главной: реестр строками ---------- */
+
+.report-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.report-card {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 280px;
+  grid-template-areas:
+    'top title foot'
+    'top org foot';
+  gap: 4px 26px;
+  align-items: start;
+  padding: 22px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-card:hover {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
+.report-card:hover .report-card__title {
+  color: var(--accent-deep);
+}
+
+.report-card__top {
+  grid-area: top;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.report-card__title {
+  grid-area: title;
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.report-card__org {
+  grid-area: org;
+}
+
+.report-card__foot {
+  grid-area: foot;
+  align-self: center;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: right;
+}
+
+/* ---------- Статусы текстом, без «пилюль» ---------- */
+
+.badge {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.09em;
+  gap: 6px;
+}
+
+.badge .icon {
+  display: none;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: currentColor;
+}
+
+.badge--ok {
+  color: var(--success);
+}
+
+.badge--edit {
+  color: var(--warning);
+}
+
+.badge--wait {
+  color: var(--ink);
+}
+
+.badge--danger {
+  color: var(--danger);
+}
+
+.badge--accent {
+  color: var(--accent-deep);
+}
+
+.badge--sm {
+  padding: 0;
+}
+
+/* ---------- Уведомления: поля заметок ---------- */
+
+.notice {
+  padding: 10px 0 10px 16px;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--accent);
+}
+
+.notice--muted {
+  border: 0;
+  border-left: 2px solid var(--ink);
+  background: transparent;
+}
+
+.notice--danger {
+  border-left-color: var(--danger);
+  background: transparent;
+}
+
+.notice--success {
+  border-left-color: var(--success);
+  background: transparent;
+}
+
+.status-bar {
+  padding: 10px 0 10px 16px;
+  background: transparent;
+  border-left: 2px solid var(--warning);
+}
+
+/* ---------- Карточки: верхняя линейка вместо коробки ---------- */
+
+.card {
+  gap: 10px;
+  padding: 20px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.card--hover:hover {
+  background: transparent;
+  border-top-color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+
+.card--ink {
+  padding: 24px;
+  background: var(--ink-deep);
+  border: 0;
+}
+
+.card--accent {
+  background: transparent;
+  border-top-color: var(--accent);
+}
+
+.card--flat {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* ---------- Процедура: сетка-протокол, без точек и кружков ---------- */
+
+.steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 0;
+}
+
+.step {
+  padding: 18px 24px 26px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.step::before {
+  display: none;
+}
+
+.steps--light .step {
+  border-top-color: var(--line-strong);
+}
+
+.steps--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.steps--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.step__title {
+  margin: 0 0 6px;
+}
+
+/* ---------- Цифры года ---------- */
+
+.figure {
+  padding: 24px 24px 22px 0;
+}
+
+.figure__value {
+  font-size: clamp(2.5rem, 3.8vw, 3.25rem);
+}
+
+.figure__label {
+  max-width: 24ch;
+}
+
+/* ---------- Обложки публикаций ---------- */
+
+.news-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(24px, 3.2vw, 38px);
+  background: var(--ink-deep);
+  border: 0;
+}
+
+.news-cover.cover-art--arcs {
+  background: var(--ink-deep);
+}
+
+.news-cover::before {
+  content: '3.2';
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  z-index: 0;
+  color: rgba(255, 255, 255, 0.08);
+  font-family: var(--serif);
+  font-size: clamp(7rem, 14vw, 10rem);
+  line-height: 0.7;
+  letter-spacing: -0.06em;
+}
+
+.news-cover::after {
+  content: '';
+  position: absolute;
+  right: 24px;
+  top: 26px;
+  z-index: 1;
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.news-cover__content {
+  position: relative;
+  z-index: 2;
+  max-width: 64%;
+}
+
+.news-cover__kicker {
+  display: block;
+  color: var(--accent);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.news-cover__title {
+  display: block;
+  max-width: 9ch;
+  margin-top: 10px;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.news-cover__meta {
+  display: block;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.news-cover__label {
+  position: absolute;
+  left: clamp(24px, 3.2vw, 38px);
+  top: clamp(20px, 2.6vw, 30px);
+  bottom: auto;
+  z-index: 2;
+  border: 0;
+  background: var(--accent);
+  color: #1B1F27;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.article-cover.cover-art--arcs {
+  background: var(--ink-deep);
+}
+
+.article-cover .cover-kicker {
+  color: var(--accent);
+}
+
+.article-cover .cover-title {
+  color: #fff;
+}
+
+.article-cover .cover-num {
+  color: rgba(255, 255, 255, 0.08);
+  -webkit-text-stroke: 0;
+  font-size: clamp(5rem, 10vw, 8rem);
+}
+
+.article-card__cover {
+  position: relative;
+  background-color: var(--bg-deep);
+}
+
+.article-card__cover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--ink);
+}
+
+.article-card__cover::after {
+  content: 'НСОШ · 2026';
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: var(--muted);
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- Боковые заметки ---------- */
+
+.aside-box {
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.aside-box + .aside-box {
+  margin-top: 24px;
+}
+
+.aside-box--ink {
+  padding: 24px;
+  background: var(--ink-deep);
+  border: 0;
+}
+
+/* ---------- Страницы-документы ---------- */
+
+.page-hero__grid {
+  display: block;
+}
+
+.page-hero {
+  background: var(--bg);
+}
+
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: none;
+  margin-top: 26px;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-meta__row {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 12px 20px 12px 0;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+
+.page-meta__row:last-child {
+  border-right: 0;
+}
+
+.page-meta__row span {
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-meta__row strong {
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.article-head {
+  display: block;
+}
+
+/* ---------- Прочие поверхности ---------- */
+
+.press-kit__item {
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.dataset {
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.call-card {
+  padding: 22px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 3px solid var(--accent);
+}
+
+.call-fact {
+  padding: 10px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.corrections {
+  padding: 4px 0 4px 16px;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--warning);
+}
+
+.contact-form {
+  border: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.footer__status {
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Без декоративных стрелок ---------- */
+
+.btn .icon,
+.doc-row__dl .icon,
+.link-arrow .icon,
+.dir-row__arrow {
+  display: none;
+}
+
+.topbar__note-short {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .topbar__note-full {
+    display: none;
+  }
+
+  .topbar__note-short {
+    display: inline;
+  }
+}
+
+/* ---------- Адаптив к новым правилам ---------- */
+
+@media (max-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plate {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 900px) {
+  .report-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'top'
+      'title'
+      'org'
+      'foot';
+    gap: 6px;
+    padding: 18px 0;
+  }
+
+  .report-card__top {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .report-card__foot {
+    justify-content: flex-start;
+    padding-top: 6px;
+    text-align: left;
+  }
+
+  .steps,
+  .steps--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .doc-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .doc-row__dl {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .page-meta {
+    display: block;
+  }
+
+  .page-meta__row {
+    padding: 10px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .page-meta__row:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .news-cover {
+    padding: 20px;
+  }
+
+  .news-cover::before {
+    display: none;
+  }
+
+  .news-cover__label {
+    left: 20px;
+    top: 16px;
+  }
+
+  .news-cover__content {
+    max-width: 100%;
+  }
+
+  .news-cover__title {
+    max-width: 12ch;
+    font-size: 2rem;
+  }
+
+  .news-cover__meta {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .steps,
+  .steps--4,
+  .steps--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

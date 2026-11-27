@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">Национальный совет олимпиад школьников. Ассоциация</title>
+  <desc id="d">Обложка для социальных сетей: название, подстрочник «Ассоциация» и миссия организации.</desc>
+  <rect width="1200" height="630" fill="#F7F5F0"/>
+  <rect width="1200" height="12" fill="#1F3A5F"/>
+
+  <g transform="translate(900 70) scale(4.1)">
+    <g fill="none" stroke="#1F3A5F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22.4 41.2c-6.1-4.4-9.3-11.1-8.1-18.9"/>
+      <path d="M18.6 34.8l-6.2 1.1"/>
+      <path d="M16.6 28.6l-6.1-.6"/>
+      <path d="M16.8 22.4l-4.9-2.6"/>
+      <path d="M25.6 41.2c6.1-4.4 9.3-11.1 8.1-18.9"/>
+      <path d="M29.4 34.8l6.2 1.1"/>
+      <path d="M31.4 28.6l6.1-.6"/>
+      <path d="M31.2 22.4l4.9-2.6"/>
+    </g>
+    <g fill="#1F3A5F">
+      <path d="M20.2 36.5c-3.5-.3-5.5-2.2-5.9-5.5 3.2-.3 5.5 1.6 5.9 5.5Z"/>
+      <path d="M18.5 30.3c-3.4-.8-5.1-2.9-5.1-6.2 3.1.2 5.2 2.3 5.1 6.2Z"/>
+      <path d="M18.6 24.1c-3.2-1.3-4.5-3.6-4-6.8 3 .5 4.8 2.7 4 6.8Z"/>
+    </g>
+    <g fill="#B8862B">
+      <path d="M27.8 36.5c3.5-.3 5.5-2.2 5.9-5.5-3.2-.3-5.5 1.6-5.9 5.5Z"/>
+      <path d="M29.5 30.3c3.4-.8 5.1-2.9 5.1-6.2-3.1.2-5.2 2.3-5.1 6.2Z"/>
+      <path d="M29.4 24.1c3.2-1.3 4.5-3.6 4-6.8-3 .5-4.8 2.7-4 6.8Z"/>
+    </g>
+    <path d="M17.9 33.2l4.7-4.6 3.4 2.5 5.1-8.2" fill="none" stroke="#B8862B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="31.1" cy="22.9" r="1.8" fill="#1F3A5F"/>
+  </g>
+
+  <g font-family="PT Serif, Georgia, serif" fill="#1F3A5F">
+    <text x="80" y="196" font-size="62" font-weight="700" letter-spacing="-1">Национальный совет</text>
+    <text x="80" y="268" font-size="62" font-weight="700" letter-spacing="-1">олимпиад школьников</text>
+  </g>
+  <text x="80" y="318" font-family="PT Sans, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="8" fill="#B8862B">АССОЦИАЦИЯ</text>
+
+  <line x1="80" y1="362" x2="1120" y2="362" stroke="#CFC7B6"/>
+  <g font-family="PT Sans, Arial, sans-serif" fill="#1B1F27">
+    <text x="80" y="414" font-size="27">Независимая экспертиза олимпиад, открытые методики</text>
+    <text x="80" y="452" font-size="27">и проверяемые решения.</text>
+  </g>
+  <text x="80" y="556" font-family="PT Sans, Arial, sans-serif" font-size="19" fill="#5A6270">nsosh.example · негосударственная некоммерческая организация · 12+</text>
+
+  <g fill="none" stroke="#1F3A5F" stroke-opacity="0.14">
+    <circle cx="1000" cy="390" r="210"/>
+    <circle cx="1000" cy="390" r="154"/>
+    <circle cx="1000" cy="390" r="98"/>
+  </g>
+  <path d="M810 500l86-74 62 34 96-118 86 30" fill="none" stroke="#B8862B" stroke-opacity="0.7" stroke-width="2"/>
+  <g fill="#B8862B">
+    <circle cx="810" cy="500" r="4"/>
+    <circle cx="896" cy="426" r="4"/>
+    <circle cx="958" cy="460" r="4"/>
+    <circle cx="1054" cy="342" r="4"/>
+    <circle cx="1140" cy="372" r="4"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+# служебные папки MultiTool
+.multitool/
+.gigatool/
+
+# системный мусор
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
+
+# внутренние документы, не для публикации
+*.docx
