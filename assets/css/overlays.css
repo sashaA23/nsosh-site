@@ -56,9 +56,8 @@
   max-width: 210px;
 }
 
-.mobile-nav__head .brand__mark {
-  width: 36px;
-  height: 36px;
+.mobile-nav__head .brand__logo {
+  height: 34px;
 }
 
 .mobile-nav__list {
@@ -315,8 +314,20 @@
   font-size: 0.75rem;
 }
 
+.cookie .btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1B1F27;
+}
+
+.cookie .btn--primary:hover {
+  background: #E4C185;
+  border-color: #E4C185;
+  color: #1B1F27;
+}
+
 .cookie .btn--outline {
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.6);
   color: #FFFFFF;
 }
 

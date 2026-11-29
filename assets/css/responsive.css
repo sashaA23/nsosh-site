@@ -16,6 +16,10 @@
   .brand__name {
     max-width: 235px;
   }
+
+  .brand__logo {
+    height: 40px;
+  }
 }
 
 @media (max-width: 1120px) {
@@ -231,9 +235,8 @@
     min-height: 70px;
   }
 
-  .brand__mark {
-    width: 38px;
-    height: 38px;
+  .brand__logo {
+    height: 32px;
   }
 
   .brand__name {

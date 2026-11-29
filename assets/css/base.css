@@ -559,10 +559,11 @@ button {
   color: var(--ink);
 }
 
-.brand__mark {
-  width: 44px;
+.brand__logo {
+  display: block;
+  width: auto;
   height: 44px;
-  flex: none;
+  max-width: 100%;
 }
 
 .brand__text {
@@ -592,6 +593,7 @@ button {
 
 .main-nav {
   justify-self: center;
+  transform: translateY(3px);
 }
 
 .nav-list {
@@ -762,6 +764,10 @@ button {
 
 .footer__brand .brand {
   gap: 12px;
+}
+
+.footer__brand .brand__logo {
+  height: 40px;
 }
 
 .footer__brand .brand__name {

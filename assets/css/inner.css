@@ -54,8 +54,6 @@ body.rd-page {
     linear-gradient(rgba(31, 58, 95, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(31, 58, 95, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 78%);
-  mask-image: linear-gradient(180deg, #000, transparent 78%);
 }
 
 .rd-page .page-hero::after {
@@ -439,12 +437,30 @@ body.rd-page {
 }
 
 .rd-page .doc-row__icon {
-  width: 42px;
-  height: 52px;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 52px;
+  height: 60px;
+  padding-bottom: 9px;
   border: 0;
-  border-radius: 8px 14px 8px 8px;
+  border-radius: 8px 16px 8px 8px;
   background: linear-gradient(160deg, var(--rd-navy), var(--rd-navy2));
   color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.rd-page .doc-row__icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(225deg, var(--rd-paper) 50%, var(--rd-gold) 50%);
+  border-radius: 0 0 0 6px;
 }
 
 .rd-page .doc-row__title {
@@ -560,23 +576,44 @@ body.rd-page {
 /* ---------- Фильтры ---------- */
 
 .rd-page .filter-bar {
-  padding: 16px;
-  border: 1px solid var(--rd-line);
-  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(31, 58, 95, 0.16);
+  border-radius: 18px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(21, 43, 72, 0.05);
+  box-shadow: 0 14px 36px -30px rgba(21, 43, 72, 0.55), 0 1px 2px rgba(21, 43, 72, 0.05);
 }
 
 .rd-page .chip {
   border-radius: 999px;
-  border-color: var(--rd-line);
+  border-color: rgba(31, 58, 95, 0.18);
   background: var(--rd-paper);
+  color: var(--rd-navy);
 }
 
-.rd-page .chip:hover,
-.rd-page .chip.is-active {
+.rd-page .chip:hover {
   border-color: var(--rd-gold);
-  background: var(--rd-gold-soft);
+  background: #F1E7D4;
+  color: var(--rd-navy);
+}
+
+.rd-page .chip.is-active,
+.rd-page .chip[aria-pressed='true'] {
+  border-color: var(--rd-gold);
+  background: var(--rd-gold);
+  color: #17263C;
+}
+
+.rd-page .search-field input {
+  min-height: 44px;
+  border: 1px solid rgba(31, 58, 95, 0.22);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--rd-navy);
+}
+
+.rd-page .search-field .icon {
+  left: 14px;
+  color: var(--rd-muted);
 }
 
 /* ---------- Методики и пресс-материалы ---------- */
@@ -616,6 +653,12 @@ body.rd-page {
 }
 
 /* ---------- Цифры и врезки ---------- */
+
+.rd-page .figures {
+  gap: 16px;
+  border-top: 0;
+  border-bottom: 0;
+}
 
 .rd-page .figure {
   padding: 24px;
@@ -699,6 +742,7 @@ body.rd-page {
 
 .rd-page .principles {
   gap: 16px;
+  border-top: 0;
 }
 
 .rd-page .principle {
@@ -728,11 +772,18 @@ body.rd-page {
   font-weight: 700;
 }
 
+.rd-page .negations {
+  gap: 12px;
+  margin-top: 20px;
+  border-top: 0;
+}
+
 .rd-page .negations li {
   padding: 16px 18px;
   border: 1px solid var(--rd-line);
   border-radius: 14px;
   background: #fff;
+  box-shadow: 0 1px 2px rgba(21, 43, 72, 0.05);
 }
 
 /* ---------- Формы ---------- */
