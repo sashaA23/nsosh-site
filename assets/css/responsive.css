@@ -1,3 +1,4 @@
+/* ===== responsive.css ===== */
 /* ============================================================
    Адаптивность: 1280 / 1120 / 1024 / 900 / 760 / 560 / 400
    ============================================================ */
@@ -691,6 +692,14 @@
   .confirmation {
     padding: 18px;
   }
+
+  .chart__labels {
+    gap: 6px;
+  }
+
+  .chart__labels span {
+    font-size: 0.625rem;
+  }
 }
 
 /* ---------- Дополнительные сетки и раскладки ---------- */
@@ -711,7 +720,8 @@
   .legal-layout,
   .contact-grid,
   .report-head,
-  .article-head {
+  .article-head,
+  .about-intro {
     grid-template-columns: minmax(0, 1fr);
   }
 

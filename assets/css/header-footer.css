@@ -1,0 +1,54 @@
+/* Общая шапка и подвал: одинаковая разметка на всех страницах. */
+/* Активный раздел задаётся классом body, а не копированием шапки. */
+
+.header-cta {
+  border-radius: 12px;
+}
+
+body.page-about .main-nav .nav-item:nth-child(1) > .nav-link,
+body.page-documents .main-nav .nav-item:nth-child(1) > .nav-link,
+body.page-bodies .main-nav .nav-item:nth-child(1) > .nav-link,
+body.page-finance .main-nav .nav-item:nth-child(1) > .nav-link,
+body.page-expertise .main-nav .nav-item:nth-child(2) > .nav-link,
+body.page-methods .main-nav .nav-item:nth-child(2) > .nav-link,
+body.page-reports .main-nav .nav-item:nth-child(2) > .nav-link,
+body.page-report .main-nav .nav-item:nth-child(2) > .nav-link,
+body.page-initiative .main-nav .nav-item:nth-child(2) > .nav-link,
+body.page-data .main-nav .nav-item:nth-child(2) > .nav-link,
+body.page-calls .main-nav .nav-item:nth-child(2) > .nav-link,
+body.page-public-control .main-nav .nav-item:nth-child(3) > .nav-link,
+body.page-membership .main-nav .nav-item:nth-child(4) > .nav-link,
+body.page-media .main-nav .nav-item:nth-child(5) > .nav-link,
+body.page-article .main-nav .nav-item:nth-child(5) > .nav-link,
+body.page-press .main-nav .nav-item:nth-child(5) > .nav-link,
+body.page-editorial-policy .main-nav .nav-item:nth-child(5) > .nav-link,
+body.page-contacts .main-nav .nav-item:nth-child(6) > .nav-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 1100px) {
+  body.page-about .main-nav .nav-item:nth-child(1) > .nav-link,
+  body.page-documents .main-nav .nav-item:nth-child(1) > .nav-link,
+  body.page-bodies .main-nav .nav-item:nth-child(1) > .nav-link,
+  body.page-finance .main-nav .nav-item:nth-child(1) > .nav-link,
+  body.page-expertise .main-nav .nav-item:nth-child(2) > .nav-link,
+  body.page-methods .main-nav .nav-item:nth-child(2) > .nav-link,
+  body.page-reports .main-nav .nav-item:nth-child(2) > .nav-link,
+  body.page-report .main-nav .nav-item:nth-child(2) > .nav-link,
+  body.page-initiative .main-nav .nav-item:nth-child(2) > .nav-link,
+  body.page-data .main-nav .nav-item:nth-child(2) > .nav-link,
+  body.page-calls .main-nav .nav-item:nth-child(2) > .nav-link,
+  body.page-public-control .main-nav .nav-item:nth-child(3) > .nav-link,
+  body.page-membership .main-nav .nav-item:nth-child(4) > .nav-link,
+  body.page-media .main-nav .nav-item:nth-child(5) > .nav-link,
+  body.page-article .main-nav .nav-item:nth-child(5) > .nav-link,
+  body.page-press .main-nav .nav-item:nth-child(5) > .nav-link,
+  body.page-editorial-policy .main-nav .nav-item:nth-child(5) > .nav-link,
+  body.page-contacts .main-nav .nav-item:nth-child(6) > .nav-link {
+    text-decoration: none;
+  }
+}
