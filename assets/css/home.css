@@ -240,13 +240,24 @@ a.rd-card:hover .rd-arr{transform:translateX(4px)}
 .rd-scen--stack>a{padding:22px 54px 22px 22px}
 .rd-scen--stack .scenario__title{font-size:1.06rem}
 .rd-scen--stack .scenario__desc{max-width:34ch}
-/* полоса доверия из трёх пунктов */
-@media (min-width:1081px){.rd-hero .rd-trust__grid{grid-template-columns:repeat(3,1fr)}}
-/* пять этапов обращения */
-@media (min-width:1081px){.rd-steps{grid-template-columns:repeat(5,1fr)}}
-/* одна карточка заявки с профилями */
+/* hero без полосы доверия — нижний отступ */
+.rd-hero{padding:72px 0 64px}
+/* пять этапов: три в ряд, последний ряд по центру */
+@media (min-width:1081px){
+  .rd-steps{display:flex;flex-wrap:wrap;justify-content:center}
+  .rd-steps li{flex:1 1 300px;max-width:calc((100% - 32px)/3)}
+}
+/* карточка заявки с профилями */
 .rd-ann--single{grid-template-columns:1fr}
 .rd-ann--single .announce__text{max-width:88ch}
 .rd-ann--single .announce__date{align-self:flex-start}
 .rd-profiles{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px;padding:0}
 .rd-profiles li{padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--rd-line);font-size:13px;line-height:1.4}
+.rd-profiles--top{margin-bottom:16px}
+.rd-more{margin:0 0 22px}
+.rd-more summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--rd-line);background:#fff;font-size:14px;list-style:none}
+.rd-more summary::-webkit-details-marker{display:none}
+.rd-more summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:6px;transition:transform .2s}
+.rd-more[open] summary::after{transform:rotate(-135deg)}
+.rd-more[open] summary{margin-bottom:14px}
+.rd-more[open] .rd-profiles{margin-top:0}
