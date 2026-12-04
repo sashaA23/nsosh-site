@@ -278,3 +278,20 @@ a.rd-card:hover .rd-arr{transform:translateX(4px)}
 .rd-more[open] summary::after{transform:rotate(-135deg)}
 .rd-more[open] summary{margin-bottom:14px}
 .rd-more[open] .rd-profiles{margin-top:0}
+/* кнопки в тёмном блоке — по центру */
+.rd-ink .rd-btns{justify-content:center}
+
+/* карточка заявки — две колонки, компактнее */
+.rd-ann--single .announce__item{display:grid;grid-template-columns:minmax(300px,.9fr) 1.1fr;gap:16px 48px;align-items:start}
+.rd-ann--single .announce__main{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.rd-ann--single .announce__main .announce__date{margin:0}
+.rd-ann--single .announce__main .announce__title{margin:0}
+.rd-ann--single .announce__main .announce__text{margin:0;max-width:60ch}
+.rd-ann--single .announce__side{min-width:0;padding-top:6px}
+.rd-ann--single .announce__side .rd-profiles{margin:0 0 14px}
+.rd-ann--single .announce__side .rd-more{margin:0}
+.rd-ann--single .announce__foot{margin-top:2px}
+@media (max-width:900px){
+  .rd-ann--single .announce__item{grid-template-columns:1fr;gap:18px}
+  .rd-ann--single .announce__side{padding-top:0}
+}
