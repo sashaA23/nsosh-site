@@ -235,11 +235,27 @@ a.rd-card:hover .rd-arr{transform:translateX(4px)}
 @media print{.rd-main .rd-reveal{opacity:1;transform:none}}@media (max-width:720px){.rd-hero__grid>*{min-width:0}}
 
 /* ===== Правки от 4 декабря 2026: главная ===== */
-/* три входа в правой колонке hero */
-.rd-scen--stack{grid-template-columns:1fr;gap:12px;align-self:center}
-.rd-scen--stack>a{padding:22px 54px 22px 22px}
-.rd-scen--stack .scenario__title{font-size:1.06rem}
-.rd-scen--stack .scenario__desc{max-width:34ch}
+/* три входа в правой колонке hero — компактные карточки 2+1 */
+.rd-hero__grid{align-items:start}
+.rd-scen--duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:6px auto 0;align-self:start}
+.rd-scen--duo>a{padding:16px 34px 16px 16px;border-radius:16px;gap:5px;background:#fff}
+.rd-scen--duo>a:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.rd-scen--duo .rd-ibox{width:34px;height:34px;border-radius:50%;margin-bottom:4px}
+.rd-scen--duo .rd-ibox .rd-ic{width:18px;height:18px}
+.rd-scen--duo .scenario__title{font-size:.95rem;font-weight:700;line-height:1.25;color:var(--rd-navy)}
+.rd-scen--duo .scenario__desc{font-size:.78rem;line-height:1.35;color:#5b6674}
+.rd-scen--duo .rd-arr{top:12px;right:12px;width:15px;height:15px}
+.rd-scen--duo>a:hover{transform:translateY(-2px);box-shadow:var(--rd-sh)}
+.rd-scen--duo>a:nth-child(1){background:linear-gradient(165deg,#fff 50%,rgba(240,215,168,.5));border-color:rgba(196,154,74,.4)}
+.rd-scen--duo>a:nth-child(1) .rd-ibox{background:rgba(196,154,74,.16);color:#8a6a2a}
+.rd-scen--duo>a:nth-child(2){background:linear-gradient(165deg,#fff 50%,rgba(31,58,95,.09));border-color:rgba(31,58,95,.2)}
+.rd-scen--duo>a:nth-child(2) .rd-ibox{background:rgba(31,58,95,.1);color:var(--rd-navy)}
+.rd-scen--duo>a:nth-child(3){background:linear-gradient(165deg,#fff 50%,rgba(126,87,194,.13));border-color:rgba(126,87,194,.25)}
+.rd-scen--duo>a:nth-child(3) .rd-ibox{background:rgba(126,87,194,.14);color:#6b4fa0}
+@media (max-width:720px){
+  .rd-scen--duo{grid-template-columns:1fr;max-width:none}
+  .rd-scen--duo>a:nth-child(3){width:auto}
+}
 /* hero без полосы доверия — нижний отступ */
 .rd-hero{padding:72px 0 64px}
 /* пять этапов: три в ряд, последний ряд по центру */
