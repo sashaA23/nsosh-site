@@ -3,17 +3,17 @@
    Адаптивность: 1280 / 1120 / 1024 / 900 / 760 / 560 / 400
    ============================================================ */
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 100px;
+    min-height: 112px;
     gap: 14px;
   }
 
   .brand__logo {
-    height: 78px;
+    height: 92px;
   }
 
   .header__content {
@@ -56,10 +56,6 @@
     font-size: 1rem;
   }
 
-  .form-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .main-nav {
     display: none;
   }
@@ -67,6 +63,12 @@
   .menu-toggle {
     display: inline-flex;
     border-color: var(--line);
+  }
+}
+
+@media (max-width: 1120px) {
+  .form-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero__grid {
@@ -255,12 +257,12 @@
   }
 
   .header__inner {
-    min-height: 88px;
+    min-height: 100px;
     gap: 10px;
   }
 
   .brand__logo {
-    height: 68px;
+    height: 78px;
   }
 
   .header__actions {
