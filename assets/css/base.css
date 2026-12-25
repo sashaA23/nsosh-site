@@ -1,4 +1,4 @@
-/* ===== base.css ===== */
+﻿/* ===== base.css ===== */
 /* ============================================================
    НСОШ — базовая система: токены, типографика, каркас, шапка
    ============================================================ */
@@ -541,10 +541,10 @@ button {
 
 .header__inner {
   display: grid;
-  grid-template-columns: minmax(230px, 1fr) auto minmax(190px, 1fr);
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 20px;
-  min-height: 88px;
+  gap: 32px;
+  min-height: 112px;
 }
 
 .brand {
@@ -562,7 +562,7 @@ button {
 .brand__logo {
   display: block;
   width: auto;
-  height: 64px;
+  height: 96px;
   max-width: 100%;
 }
 

@@ -10,7 +10,8 @@
   }
 
   .header__inner {
-    grid-template-columns: minmax(210px, 1fr) auto minmax(180px, 1fr);
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
   }
 
   .brand__name {
@@ -18,15 +19,19 @@
   }
 
   .brand__logo {
-    height: 56px;
+    height: 80px;
   }
 }
 
 @media (max-width: 1120px) {
   .header__inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
-    min-height: 76px;
+    min-height: 84px;
     gap: 12px;
+  }
+
+  .brand__logo {
+    height: 60px;
   }
 
   .form-tabs {
@@ -232,11 +237,11 @@
   }
 
   .header__inner {
-    min-height: 70px;
+    min-height: 78px;
   }
 
   .brand__logo {
-    height: 52px;
+    height: 56px;
   }
 
   .brand__name {
