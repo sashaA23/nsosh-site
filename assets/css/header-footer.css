@@ -2,7 +2,12 @@
 /* Активный раздел задаётся классом body, а не копированием шапки. */
 
 .header-cta {
-  border-radius: 12px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 body.page-about .main-nav .nav-item:nth-child(1) > .nav-link,
