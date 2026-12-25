@@ -494,6 +494,19 @@ button {
   flex: none;
 }
 
+.topbar__contacts {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.topbar__contacts a + a {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 .topbar__links {
   display: flex;
   align-items: center;
@@ -881,6 +894,10 @@ button {
 
 .footer__bottom p {
   margin: 0;
+}
+
+.footer__inn {
+  white-space: nowrap;
 }
 
 .footer__bottom-links {
