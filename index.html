@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/typography.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=20261204c">
+  <link rel="stylesheet" href="assets/css/home.css?v=20261204d">
   <link rel="stylesheet" href="assets/css/header-footer.css">
 </head>
 <body class="page-index">
@@ -255,6 +255,22 @@
   <div class="cookie__actions">
     <button type="button" class="btn btn--primary btn--sm" data-cookie-accept>Разрешить аналитику</button>
     <button type="button" class="btn btn--outline btn--sm" data-cookie-necessary>Только необходимые</button>
+  </div>
+</div>
+
+<div class="soon" data-soon-dialog aria-hidden="true">
+  <div class="soon__backdrop" data-soon-close></div>
+  <div class="soon__card" role="dialog" aria-modal="true" aria-labelledby="soon-title" aria-describedby="soon-text">
+    <button type="button" class="soon__close" data-soon-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="soon__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </span>
+    <p class="soon__kicker">В работе</p>
+    <h2 class="soon__title" id="soon-title">Скоро будет доступно</h2>
+    <p class="soon__text" id="soon-text">Мы уже готовим этот раздел. Он откроется в ближайшее время.</p>
+    <button type="button" class="btn btn--primary soon__btn" data-soon-close>Понятно</button>
   </div>
 </div>
 
@@ -1030,12 +1046,47 @@
     });
   });
 
-  document.querySelectorAll('[data-soon]').forEach(function (el) {
-    el.addEventListener('click', function (event) {
-      event.preventDefault();
-      showToast('Скоро будет доступно');
+  /* ---------------- Заглушка «Скоро будет доступно» ---------------- */
+
+  (function () {
+    var soon = document.querySelector('[data-soon-dialog]');
+    if (!soon) return;
+    var lastFocus = null;
+    function openSoon() {
+      lastFocus = document.activeElement;
+      soon.classList.add('is-open');
+      soon.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('soon-open');
+      var btn = soon.querySelector('.soon__btn');
+      if (btn) btn.focus({ preventScroll: true });
+    }
+    function closeSoon() {
+      soon.classList.remove('is-open');
+      soon.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('soon-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('[data-soon]').forEach(function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        openSoon();
+      });
     });
-  });
+    soon.querySelectorAll('[data-soon-close]').forEach(function (el) {
+      el.addEventListener('click', closeSoon);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && soon.classList.contains('is-open')) closeSoon();
+    });
+    soon.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var f = soon.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+  })();
 
 
   /* ---------------- Подсветка содержания ---------------- */

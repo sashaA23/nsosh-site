@@ -295,3 +295,26 @@ a.rd-card:hover .rd-arr{transform:translateX(4px)}
   .rd-ann--single .announce__item{grid-template-columns:1fr;gap:18px}
   .rd-ann--single .announce__side{padding-top:0}
 }
+
+/* ===== Заглушка «Скоро будет доступно» ===== */
+.soon{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
+.soon.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.soon__backdrop{position:absolute;inset:0;background:rgba(21,43,72,.5);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.soon__card{position:relative;width:min(440px,100%);padding:40px 34px 32px;border-radius:26px;text-align:center;background:linear-gradient(160deg,#fff 45%,#F7F4EE);border:1px solid rgba(196,154,74,.45);box-shadow:0 40px 90px -24px rgba(21,43,72,.6);opacity:0;transform:translateY(22px) scale(.95);transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+.soon.is-open .soon__card{opacity:1;transform:none}
+.soon__card::before{content:"";position:absolute;left:30px;right:30px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#1F3A5F,#C49A4A)}
+.soon__icon{position:relative;width:66px;height:66px;margin:0 auto 20px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(240,215,168,.7),rgba(196,154,74,.18));border:1px solid rgba(196,154,74,.5);color:#1F3A5F}
+.soon__icon svg{width:28px;height:28px}
+.soon__icon::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(196,154,74,.55);animation:soonPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes soonPulse{0%{transform:scale(.86);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+.soon__kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a6a2a}
+.soon__kicker::before,.soon__kicker::after{content:"";width:20px;height:1px;background:rgba(196,154,74,.75)}
+.soon__title{margin:0 0 10px;font-family:"PT Serif",Georgia,serif;font-size:28px;line-height:1.2;color:#152B48}
+.soon__text{margin:0 auto 24px;max-width:32ch;font-size:15px;line-height:1.55;color:#4a5666}
+.soon__close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(31,58,95,.14);background:rgba(255,255,255,.75);color:#1F3A5F;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .25s}
+.soon__close:hover{background:#fff;border-color:rgba(196,154,74,.65);transform:rotate(90deg)}
+.soon__close svg{width:15px;height:15px}
+.soon__btn{min-width:170px}
+body.soon-open{overflow:hidden}
+@media (max-width:480px){.soon__card{padding:34px 22px 26px}.soon__title{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.soon,.soon__card{transition:none}.soon__icon::after{animation:none;display:none}}

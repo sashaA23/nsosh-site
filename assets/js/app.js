@@ -767,12 +767,47 @@
     });
   });
 
-  document.querySelectorAll('[data-soon]').forEach(function (el) {
-    el.addEventListener('click', function (event) {
-      event.preventDefault();
-      showToast('Скоро будет доступно');
+  /* ---------------- Заглушка «Скоро будет доступно» ---------------- */
+
+  (function () {
+    var soon = document.querySelector('[data-soon-dialog]');
+    if (!soon) return;
+    var lastFocus = null;
+    function openSoon() {
+      lastFocus = document.activeElement;
+      soon.classList.add('is-open');
+      soon.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('soon-open');
+      var btn = soon.querySelector('.soon__btn');
+      if (btn) btn.focus({ preventScroll: true });
+    }
+    function closeSoon() {
+      soon.classList.remove('is-open');
+      soon.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('soon-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('[data-soon]').forEach(function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        openSoon();
+      });
     });
-  });
+    soon.querySelectorAll('[data-soon-close]').forEach(function (el) {
+      el.addEventListener('click', closeSoon);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && soon.classList.contains('is-open')) closeSoon();
+    });
+    soon.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var f = soon.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+  })();
 
 
   /* ---------------- Подсветка содержания ---------------- */
