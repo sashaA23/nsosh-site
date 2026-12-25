@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sashaA23.github.io/nsosh-site/sitemap.xml

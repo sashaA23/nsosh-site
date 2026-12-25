@@ -1,3 +1,7 @@
+/* Скрипт интерфейса сайта: меню, поиск, доступность, cookie, формы, заглушки, окно обращения */
+
+(function(){var e=document.querySelectorAll('.rd-reveal');if(!('IntersectionObserver'in window)){e.forEach(function(n){n.classList.add('is-in')});return}var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');o.unobserve(x.target)}})},{threshold:.12});e.forEach(function(n){o.observe(n)})})();
+
 /* ============================================================
    НСОШ — интерфейс макета: меню, поиск, доступность, фильтры,
    вкладки, пошаговые формы с черновиком, проверка статуса
@@ -149,7 +153,14 @@
     items.slice(0, 10).forEach(function (item) {
       var li = document.createElement('li');
       var a = document.createElement('a');
-      a.href = item.url;
+      var hasSoonDialog = !!document.querySelector('[data-soon-dialog]');
+      var isLegalPage = item.url === 'privacy.html' || item.url === 'cookies.html';
+      if (hasSoonDialog && !isLegalPage) {
+        a.href = '#';
+        a.setAttribute('data-soon', '');
+      } else {
+        a.href = item.url;
+      }
       var strong = document.createElement('strong');
       strong.textContent = item.title;
       var desc = document.createElement('span');
@@ -774,6 +785,8 @@
     if (!soon) return;
     var lastFocus = null;
     function openSoon() {
+      if (mobileNav && mobileNav.classList.contains('is-open')) closeMenu();
+      if (searchOverlay && searchOverlay.classList.contains('is-open')) closeSearch();
       lastFocus = document.activeElement;
       soon.classList.add('is-open');
       soon.setAttribute('aria-hidden', 'false');
@@ -787,11 +800,11 @@
       document.body.classList.remove('soon-open');
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
-    document.querySelectorAll('[data-soon]').forEach(function (el) {
-      el.addEventListener('click', function (event) {
-        event.preventDefault();
-        openSoon();
-      });
+    document.addEventListener('click', function (event) {
+      var trigger = event.target && event.target.closest ? event.target.closest('[data-soon]') : null;
+      if (!trigger) return;
+      event.preventDefault();
+      openSoon();
     });
     soon.querySelectorAll('[data-soon-close]').forEach(function (el) {
       el.addEventListener('click', closeSoon);
@@ -809,6 +822,62 @@
     });
   })();
 
+
+  /* ---------------- Окно «Подать обращение» ---------------- */
+
+  (function () {
+    var appeal = document.querySelector('[data-appeal-dialog]');
+    if (!appeal) return;
+    var lastFocus = null;
+
+    function getFocusable() {
+      return Array.prototype.slice.call(
+        appeal.querySelectorAll('a[href], button:not([disabled])')
+      ).filter(function (el) {
+        return el.offsetParent !== null;
+      });
+    }
+
+    function openAppeal() {
+      if (mobileNav && mobileNav.classList.contains('is-open')) closeMenu();
+      lastFocus = document.activeElement;
+      appeal.classList.add('is-open');
+      appeal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('soon-open');
+      window.setTimeout(function () {
+        var first = getFocusable()[0];
+        if (first) first.focus({ preventScroll: true });
+      }, 60);
+    }
+
+    function closeAppeal() {
+      appeal.classList.remove('is-open');
+      appeal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('soon-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll('[data-appeal-open]').forEach(function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        openAppeal();
+      });
+    });
+    appeal.querySelectorAll('[data-appeal-close]').forEach(function (el) {
+      el.addEventListener('click', closeAppeal);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && appeal.classList.contains('is-open')) closeAppeal();
+    });
+    appeal.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var f = getFocusable();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+  })();
 
   /* ---------------- Подсветка содержания ---------------- */
 
