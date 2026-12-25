@@ -544,7 +544,7 @@ button {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 26px;
-  min-height: 136px;
+  min-height: 150px;
 }
 
 .brand {
@@ -562,7 +562,7 @@ button {
 .brand__logo {
   display: block;
   width: auto;
-  height: 122px;
+  height: 136px;
   max-width: 100%;
   flex: none;
 }

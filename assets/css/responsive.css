@@ -8,12 +8,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 92px;
+    min-height: 100px;
     gap: 14px;
   }
 
   .brand__logo {
-    height: 72px;
+    height: 78px;
   }
 
   .header__content {
@@ -255,12 +255,12 @@
   }
 
   .header__inner {
-    min-height: 82px;
+    min-height: 88px;
     gap: 10px;
   }
 
   .brand__logo {
-    height: 62px;
+    height: 68px;
   }
 
   .header__actions {
