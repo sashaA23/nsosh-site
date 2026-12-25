@@ -767,6 +767,14 @@
     });
   });
 
+  document.querySelectorAll('[data-soon]').forEach(function (el) {
+    el.addEventListener('click', function (event) {
+      event.preventDefault();
+      showToast('Скоро будет доступно');
+    });
+  });
+
+
   /* ---------------- Подсветка содержания ---------------- */
 
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
